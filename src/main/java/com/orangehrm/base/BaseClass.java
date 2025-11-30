@@ -65,16 +65,17 @@ public class BaseClass {
 		staticWait(10);
 		
 		logger.info("Webdriver initialized and webdriver maximized");
+		logger.trace("This is a trace message");
+		logger.error("This is a error message");
+		logger.debug("This is a debug message");
+		logger.fatal("This is a fatal message");
+		logger.warn("This is a warning message");
 		//Initialize Action Driver only once
 		if(actionDriver==null) {
 			System.out.println("Action Driver instance is created");
 			actionDriver=new ActionDriver(getDriver());
-			logger.info("Action Driver instance is created");
-			logger.trace("This is a trace message");
-			logger.error("This is a error message");
-			logger.debug("This is a debug message");
-			logger.fatal("This is a fatal message");
-			logger.warn("This is a warning message");
+			logger.info("Action Driver instance is created"+Thread.currentThread().getId());
+			
 		}
 	}
 	

@@ -30,9 +30,11 @@ public class ActionDriver {
 	
 	//Method to click an Element
 	public void click(By by) {
+		String elementDescription=getElementDescription(by);
 		try {
 			waitForElementToBeClickable(by);
 			driver.findElement(by).click();
+			logger.info("Clicked an Element---->"+elementDescription);
 		} catch (Exception e) {
 			System.out.println("Unable to click element : "+e.getMessage());
 		}
@@ -145,4 +147,59 @@ public class ActionDriver {
 	    }
 	}
 	
+	// Method to get the description of an element using By locator
+		public String getElementDescription(By locator) {
+			// Check for null driver or locator to avoid NullPointerException
+			if (driver == null) {
+				return "Driver is not initialized.";
+			}
+			if (locator == null) {
+				return "Locator is null.";
+			}
+
+			try {
+				// Find the element using the locator
+				WebElement element = driver.findElement(locator);
+
+				// Get element attributes
+				String name = element.getDomProperty("name");
+				String id = element.getDomProperty("id");
+				String text = element.getText();
+				String className = element.getDomProperty("class");
+				String placeholder = element.getDomProperty("placeholder");
+
+				// Return a description based on available attributes
+				if (isNotEmpty(name)) {
+					return "Element with name: " + name;
+				} else if (isNotEmpty(id)) {
+					return "Element with ID: " + id;
+				} else if (isNotEmpty(text)) {
+					return "Element with text: " + truncate(text, 50);
+				} else if (isNotEmpty(className)) {
+					return "Element with class: " + className;
+				} else if (isNotEmpty(placeholder)) {
+					return "Element with placeholder: " + placeholder;
+				} else {
+					return "Element located using: " + locator.toString();
+				}
+			} catch (Exception e) {
+				// Log exception for debugging
+				e.printStackTrace(); // Replace with a logger in a real-world scenario
+				return "Unable to describe element due to error: " + e.getMessage();
+			}
+		}
+		
+		// Utility method to check if a string is not null or empty
+		private boolean isNotEmpty(String value) {
+			return value != null && !value.isEmpty();
+		}
+	
+		
+		// Utility method to truncate long strings
+		private String truncate(String value, int maxLength) {
+			if (value == null || value.length() <= maxLength) {
+				return value;
+			}
+			return value.substring(0, maxLength) + "...";
+		}
 }
