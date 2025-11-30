@@ -2,6 +2,7 @@ package com.orangehrm.actiondriver;
 
 import java.time.Duration;
 
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -16,12 +17,14 @@ public class ActionDriver {
 	
 	private WebDriver driver;
 	private WebDriverWait wait;
+	public static final Logger logger=BaseClass.logger;
 	
 	
 	public ActionDriver(WebDriver driver) throws NumberFormatException {
 		this.driver=driver;
 		int explicitWait=Integer.parseInt(BaseClass.getProp().getProperty("explicitWait"));
 		this.wait=new WebDriverWait(driver,Duration.ofSeconds(explicitWait));
+		logger.info("WebDriver instance is created");
 	}
 	
 	

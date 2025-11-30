@@ -7,6 +7,8 @@ import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import java.time.Duration;
+
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chromium.ChromiumDriver;
@@ -17,6 +19,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 
 import com.orangehrm.actiondriver.ActionDriver;
+import com.orangehrm.utilities.LoggerManager;
 
 
 
@@ -25,6 +28,7 @@ public class BaseClass {
 	protected static Properties prop;
 	protected static WebDriver driver;
 	private static ActionDriver actionDriver;
+	public static final Logger logger=LoggerManager.getLogger(BaseClass.class);
 
 	@BeforeSuite
 	public void loadConfig() throws IOException {
@@ -33,6 +37,7 @@ public class BaseClass {
 		FileInputStream fis = new FileInputStream(
 				System.getProperty("user.dir") + "/src/main/resources/config.properties");
 		prop.load(fis);
+		logger.info("Config.properties file loaded");
 	
 	}
 	
@@ -59,10 +64,17 @@ public class BaseClass {
 		configureBrowser();
 		staticWait(10);
 		
+		logger.info("Webdriver initialized and webdriver maximized");
 		//Initialize Action Driver only once
 		if(actionDriver==null) {
 			System.out.println("Action Driver instance is created");
 			actionDriver=new ActionDriver(getDriver());
+			logger.info("Action Driver instance is created");
+			logger.trace("This is a trace message");
+			logger.error("This is a error message");
+			logger.debug("This is a debug message");
+			logger.fatal("This is a fatal message");
+			logger.warn("This is a warning message");
 		}
 	}
 	
